@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gain Your Knowledge — MMT Finance Quiz</title>
+  <meta name="description" content="Read about MMT Finance and test your knowledge with a 10-question interactive quiz." />
+  <!--
+    index.html for MMT Finance Quiz
+    - Single-file, responsive, deployable to Vercel/GitHub Pages
+    - Replace placeholder images with official logos/banners if available
+  -->
+  <style>
+    :root{
+      --blue:#0b63d6;
+      --blue-2:#0e4fb3;
+      --bg:#f4f8ff;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 10px 30px rgba(0,0,0,0.15);
+      --accent:#00c176;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;font-size:16px;background:linear-gradient(180deg,var(--bg),#eef5ff)}
+    .container{max-width:1100px;margin:32px auto;padding:20px}
+
+    header.main{
+      display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,var(--blue),var(--blue-2));color:#fff;padding:18px;border-radius:14px;box-shadow: 0 8px 30px rgba(3,12,41,0.45), 0 1px 0 rgba(255,255,255,0.06) inset;
+    }
+    .logo{
+      width:72px;height:72px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--blue-2);font-weight:700;font-size:18px;box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+    .title{font-size:20px;font-weight:700;letter-spacing:0.2px}
+    .subtitle{font-size:13px;opacity:0.95}
+    .layout{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:20px}
+
+    /* Article card */
+    .card{background:var(--card);border-radius:12px;padding:20px;box-shadow:var(--shadow);}
+    .article h2{margin-top:0;color:var(--blue-2)}
+    .article p{color:#12263a;line-height:1.6}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+
+    /* Quiz sidebar */
+    .quiz{position:relative}
+    .quiz-start{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+    .btn{background:var(--blue);color:#fff;padding:12px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600;box-shadow: 0 8px 20px rgba(11,99,214,0.25)}
+    .btn.secondary{background:#f3f6fb;color:var(--blue);border:1px solid rgba(11,99,214,0.08)}
+
+    .question-card{padding:16px;border-radius:10px;background:linear-gradient(180deg,#fff,#f8fbff);box-shadow: 0 8px 30px rgba(2,6,23,0.06);}
+    .q-text{font-weight:700;margin-bottom:8px}
+    .options{display:grid;gap:10px}
+    .option{padding:12px;border-radius:8px;border:1px solid rgba(2,6,23,0.06);cursor:pointer;background:#fff}
+    .option.correct{background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.28);box-shadow:0 6px 18px rgba(16,185,129,0.06)}
+    .option.wrong{background:rgba(239,68,68,0.06);border-color:rgba(239,68,68,0.22)}
+    .scoreboard{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+    a.inline-link{color:var(--blue-2);text-decoration:none;font-weight:600}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .layout{grid-template-columns:1fr;}
+      .quiz{order:2}
+    }
+
+    /* small decorative banner */
+    .banner{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;background:linear-gradient(90deg,#fff,#eef6ff);box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+    .banner .chip{padding:6px;border-radius:6px;background:var(--blue);color:#fff;font-weight:700;font-size:13px}
+
+    .footer-links{display:flex;gap:12px;justify-content:center;margin-top:16px}
+
+    /* small logo svg style */
+    .project-logo{display:inline-flex;align-items:center;gap:10px}
+    .logo-mark{width:44px;height:44px;border-radius:8px;background:linear-gradient(180deg,var(--blue),var(--blue-2));display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 10px 30px rgba(2,6,23,0.25)}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="main">
+      <div class="logo">MMT</div>
+      <div style="flex:1">
+        <div class="title">Gain Your Knowledge, Test your Knowledge.</div>
+        <div class="subtitle">Read a short article about MMT Finance — then take the 10-question quiz.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <div class="banner"><div class="chip">MMT</div><div style="font-size:13px;color:#fff;opacity:0.95">Pre-sale on BuidlPad</div></div>
+        <a class="btn" href="https://app.mmt.finance/trade" target="_blank" rel="noopener">Open Trading App</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="card article">
+        <div class="project-logo" style="margin-bottom:10px">
+          <div class="logo-mark">MMT</div>
+          <div>
+            <div style="font-weight:800;color:var(--blue-2)">MMT Finance</div>
+            <div style="font-size:13px;color:var(--muted)">A fresh take on DeFi tools — trading, liquidity, staking, and AI tools.</div>
+          </div>
+        </div>
+
+        <p class="meta">By <strong>MMT Finance</strong> • Updated — 2025</p>
+
+        <h2>🚀 What is MMT Finance? A Fresh Take on DeFi Tools</h2>
+        <p>At its core, MMT Finance is a decentralized trading and liquidity platform designed to simplify and elevate on-chain experiences. The project aims to solve a long-standing issue in DeFi: the fragmented user journey. From accessing liquidity to managing trades and earning yield, users often have to jump across multiple platforms, which leads to inefficiencies and frustration.</p>
+
+        <p>MMT’s mission is simple yet powerful—to offer a unified, user-first DeFi ecosystem where trading, earning, and managing assets can happen seamlessly in one place. Instead of chasing hype, they focus on real utility, intuitive UX, and sustainable tokenomics. It's about time we had DeFi platforms that work with users, not just for them.</p>
+
+        <h3>🔍 Core Features: Built for the Everyday DeFi User</h3>
+        <p>MMT Finance isn’t just another DEX or staking platform. It’s building a modular DeFi stack, with key features that cater to both casual users and seasoned crypto natives:</p>
+        <ol>
+          <li><strong>Decentralized Trading Platform</strong> — Users can swap assets quickly and with low slippage. The trading interface is designed to be beginner-friendly while offering advanced features like limit orders for pro users.</li>
+          <li><strong>Smart Liquidity Pools</strong> — Flexible liquidity provision options, allowing users to earn yield by contributing to trading pools. Incentives are aligned with real activity.</li>
+          <li><strong>Token Utility & Governance</strong> — The <code>$MMT</code> token supports staking, rewards, and governance participation.</li>
+          <li><strong>Staking Rewards & Yield</strong> — Smooth onboarding for passive income seekers with balanced APYs and transparent mechanics.</li>
+          <li><strong>AI-Integrated Tools (Coming Soon)</strong> — Market insights, signals and portfolio optimisation are planned for future releases.</li>
+        </ol>
+
+        <h3>🌐 Real-World Use Cases</h3>
+        <p>Whether you're a retail trader in Mumbai, a liquidity provider in Bengaluru, or a DeFi enthusiast in Hyderabad experimenting with yield strategies, MMT Finance has practical value:</p>
+        <ul>
+          <li>Traders can execute swaps or set orders without worrying about gas spikes or latency.</li>
+          <li>Investors can earn yield through staking and liquidity provision without complicated steps.</li>
+          <li>DeFi users get a dashboard to track, manage, and interact with multiple on-chain assets in one place.</li>
+        </ul>
+
+        <h3>🌟 What Makes MMT Finance Different?</h3>
+        <p>Transparency, user-centric design, tech-forward thinking and community governance are core differentiators. The product focuses on building useful features now while planning for AI-enabled advances later.</p>
+
+        <h3>⏳ Pre-Sale Launching Soon on BuidlPad</h3>
+        <p>MMT Finance is launching its token pre-sale on <a href="https://buidlpad.com/projects/momentum" target="_blank" rel="noopener" class="inline-link">BuidlPad</a>. Early participation gives the community a chance to shape the project and access early allocations.</p>
+
+        <p style="margin-top:18px;color:var(--muted)">Explore the app: <a href="https://app.mmt.finance/trade" target="_blank" rel="noopener" class="inline-link">app.mmt.finance</a> • Updates: <a href="https://x.com/MMTFinance" target="_blank" rel="noopener" class="inline-link">@MMTFinance</a></p>
+
+        <div class="footer-links">
+          <small style="color:var(--muted)">Use official links above to verify team & token details. This page is educational and not financial advice.</small>
+        </div>
+      </main>
+
+      <aside class="quiz card">
+        <div class="quiz-start" id="intro">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <div>
+              <div style="font-weight:800;color:var(--blue-2)">Test Your Knowledge</div>
+              <div style="font-size:13px;color:var(--muted)">10 questions — multiple choice</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:12px;color:var(--muted)">Created by</div>
+              <a href="https://x.com/nitesh_crypto" target="_blank" rel="noopener" style="text-decoration:none;color:var(--blue-2);font-weight:700">@nitesh_Crypto</a>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <button class="btn" id="startBtn">Start Quiz</button>
+            <button class="btn secondary" id="readBtn">Read Article</button>
+          </div>
+
+          <div style="margin-top:14px;font-size:13px;color:var(--muted)">Tip: select an answer to see immediate feedback. Correct shows green; wrong shows red. Your score is shown at the end.</div>
+        </div>
+
+        <!-- Question area (hidden until quiz starts) -->
+        <div id="quizArea" style="display:none">
+          <div class="question-card">
+            <div class="q-meta" style="display:flex;justify-content:space-between;align-items:center">
+              <div id="qNum" style="font-size:13px;color:var(--muted)"></div>
+              <div id="progress" style="font-size:13px;color:var(--muted)"></div>
+            </div>
+
+            <div style="margin-top:10px">
+              <div class="q-text" id="qText"></div>
+              <div class="options" id="options"></div>
+            </div>
+
+            <div class="scoreboard">
+              <div style="font-size:13px;color:var(--muted)">Score: <strong id="currentScore">0</strong></div>
+              <div>
+                <button class="btn secondary" id="nextBtn" disabled>Next</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="result" style="display:none;margin-top:12px;padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#f7fffb);box-shadow:var(--shadow)">
+            <div style="font-size:18px;font-weight:800;color:var(--blue-2)" id="finalScore"></div>
+            <div style="margin-top:8px;color:var(--muted)" id="finalText"></div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn" id="retake">Retake Quiz</button>
+              <a class="btn secondary" id="viewArticle" href="#" onclick="document.querySelector('main.article').scrollIntoView({behavior:'smooth'})">View Article</a>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <footer>
+      <div>Made with ❤️ • <a href="https://x.com/nitesh_crypto" target="_blank" rel="noopener" class="inline-link">@nitesh_Crypto</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // Quiz data (10 questions)
+    const quiz = [
+      {q:"What is the main problem MMT Finance is solving?", opts:["High Ethereum gas fees","Fragmented DeFi user experience","Lack of NFTs","Centralized banking control"], a:1},
+      {q:"What feature allows users to set their own price for a trade?", opts:["AI trading","Limit Orders","Liquidity farming","Auto-swap"], a:1},
+      {q:"What is the native token of Momentum Finance?", opts:["MOMO","MFT","MMT","MDEX"], a:2},
+      {q:"Where is the upcoming pre-sale of MMT taking place?", opts:["PinkSale","LaunchpadX","BuidlPad","TrustPad"], a:2},
+      {q:"Which of these is NOT mentioned as a core feature?", opts:["NFT Marketplace","Smart Liquidity Pools","AI-Powered Tools","Staking with APY"], a:0},
+      {q:"What is one planned future upgrade of MMT Finance?", opts:["Launching a gaming metaverse","Creating physical debit cards","AI analytics tools","Opening offline branches"], a:2},
+      {q:"What kind of interface does MMT Finance aim to offer?", opts:["Developer-focused with APIs","Command-line only","Beginner-friendly and mobile-responsive","Only for pro traders"], a:2},
+      {q:"How does MMT reward liquidity providers?", opts:["Random token drops","Lottery system","Based on real trading activity","Daily tweets"], a:2},
+      {q:"What kind of governance system does MMT support?", opts:["Centralized voting","DAO-style, token-based governance","Admin-only decisions","KYC-based approval"], a:1},
+      {q:"Which city was specifically mentioned as an example for DeFi users?", opts:["Chennai","Mumbai","Delhi","Kolkata"], a:1}
+    ];
+
+    let state = {idx:0, score:0, answered:false};
+
+    const startBtn = document.getElementById('startBtn');
+    const readBtn = document.getElementById('readBtn');
+    const quizArea = document.getElementById('quizArea');
+    const intro = document.getElementById('intro');
+    const qNum = document.getElementById('qNum');
+    const qText = document.getElementById('qText');
+    const options = document.getElementById('options');
+    const nextBtn = document.getElementById('nextBtn');
+    const currentScore = document.getElementById('currentScore');
+    const progress = document.getElementById('progress');
+    const result = document.getElementById('result');
+    const finalScore = document.getElementById('finalScore');
+    const finalText = document.getElementById('finalText');
+    const retake = document.getElementById('retake');
+
+    function startQuiz(){
+      state.idx = 0; state.score = 0; state.answered=false;
+      intro.style.display='none'; quizArea.style.display='block'; result.style.display='none';
+      renderQuestion();
+    }
+
+    function renderQuestion(){
+      const item = quiz[state.idx];
+      qNum.textContent = `Question ${state.idx+1} of ${quiz.length}`;
+      progress.textContent = `${state.idx+1}/${quiz.length}`;
+      qText.textContent = item.q;
+      options.innerHTML = '';
+      nextBtn.disabled = true; state.answered=false;
+      item.opts.forEach((opt, i)=>{
+        const div = document.createElement('button');
+        div.className='option';
+        div.innerHTML = `<strong>${String.fromCharCode(65+i)}.</strong> ${opt}`;
+        div.onclick = ()=>select(i, div);
+        options.appendChild(div);
+      });
+      currentScore.textContent = state.score;
+    }
+
+    function select(i, btn){
+      if(state.answered) return;
+      state.answered = true;
+      const correct = quiz[state.idx].a;
+      // mark all options
+      Array.from(options.children).forEach((n, idx)=>{
+        n.classList.remove('correct','wrong');
+        n.disabled = true;
+        if(idx === correct){ n.classList.add('correct'); }
+        if(idx === i && idx !== correct){ n.classList.add('wrong'); }
+      });
+      if(i === correct){ state.score += 1; currentScore.textContent = state.score; }
+      nextBtn.disabled = false;
+      // if last question, change next to finish
+      if(state.idx === quiz.length-1){ nextBtn.textContent = 'Finish'; }
+      // small animation
+      btn.style.transform='scale(0.995)';
+      setTimeout(()=>{ btn.style.transform=''; },100);
+    }
+
+    nextBtn.addEventListener('click', ()=>{
+      if(!state.answered) return; // guard
+      if(state.idx < quiz.length-1){ state.idx += 1; renderQuestion(); }
+      else { showResult(); }
+    });
+
+    function showResult(){
+      quizArea.scrollIntoView({behavior:'smooth'});
+      result.style.display='block';
+      finalScore.textContent = `You scored ${state.score} / ${quiz.length}`;
+      const pct = Math.round((state.score/quiz.length)*100);
+      let msg = '';
+      if(pct === 100) msg = 'Perfect score — DeFi master!';
+      else if(pct >= 80) msg = 'Great job — you know MMT well.';
+      else if(pct >= 50) msg = 'Nice — a bit more reading and you’ll be there.';
+      else msg = 'Good start — re-read the article and try again.';
+      finalText.textContent = msg;
+      // Reveal correct answers list (optional compact)
+      finalText.innerHTML += '<br/><small style="color:var(--muted);margin-top:8px;display:block">Correct answers: ' + quiz.map((q,i)=>String.fromCharCode(65+q.a)).join(', ') + '</small>';
+    }
+
+    retake.addEventListener('click', ()=>{ startQuiz(); });
+
+    startBtn.addEventListener('click', startQuiz);
+    readBtn.addEventListener('click', ()=>{ document.querySelector('main.article').scrollIntoView({behavior:'smooth'}); });
+
+    // allow pressing Enter to go next after answering
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' && !nextBtn.disabled){ nextBtn.click(); }
+    });
+
+  </script>
+</body>
+</html>
